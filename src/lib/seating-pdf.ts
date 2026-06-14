@@ -37,7 +37,7 @@ export function downloadSeatingPdf(opts: {
   if (client) headerParts.push(client);
   if (date) headerParts.push(date);
   if (headerParts.length) {
-    const headerText = headerParts.join("   ·   ");
+    const headerText = headerParts.join("   |   ");
     doc.setFont("times", "normal");
     doc.setFontSize(12);
     const centerX = pageW / 2;
