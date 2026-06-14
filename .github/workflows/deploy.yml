@@ -1,0 +1,47 @@
+name: 🚀 Build and Deploy to Production
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: 🎉 Build & Deploy to hotel71.com.bd
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 🚚 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🛠️ Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 📦 Install dependencies
+        run: npm install
+
+      - name: 🔨 Build app
+        run: npm run build
+        env:
+          VITE_CPANEL_BUILD: 'true'
+
+      - name: 📤 Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            cd ~/public_html/Banquet-Pax-Count || mkdir -p ~/public_html/Banquet-Pax-Count && cd ~/public_html/Banquet-Pax-Count
+            # Pull latest code from GitHub
+            git clone --depth 1 https://github.com/${{ github.repository }}.git . 2>/dev/null || git pull origin main
+            # Install dependencies
+            npm install --production
+            # Restart the app (adjust based on your process manager)
+            # If using PM2:
+            pm2 restart "banquet-pax-count" || pm2 start "npm start" --name "banquet-pax-count"
+            # If using Node directly, you can use:
+            # pkill -f "node.*start" || true
+            # npm start &
