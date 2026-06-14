@@ -59,7 +59,10 @@ export function downloadSeatingPdf(opts: {
     for (let t = 0; t < tables; t++) {
       const r = Math.floor(t / tablesPerRow);
       const c = t % tablesPerRow;
-      const cx = colX + cellW * (c + 0.5);
+      const isLastRow = r === rows - 1;
+      const itemsInRow = isLastRow ? tables - r * tablesPerRow : tablesPerRow;
+      const rowOffset = (tablesPerRow - itemsInRow) / 2;
+      const cx = colX + cellW * (c + rowOffset + 0.5);
       const cy = marginTop + cellH * (r + 0.5);
 
       doc.setLineWidth(0.2);
