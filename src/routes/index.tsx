@@ -158,7 +158,7 @@ function Index() {
           <div className="mb-8 flex flex-col items-center text-center">
             <div className="text-base font-serif tracking-wide text-foreground space-x-6">
               {client && <span>{client}</span>}
-              {client && date && <span className="text-muted-foreground">·</span>}
+              {client && date && <span className="text-muted-foreground">|</span>}
               {date && <span>{date}</span>}
             </div>
             <div className="mt-2 h-px w-40 bg-foreground" />
