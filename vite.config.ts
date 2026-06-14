@@ -7,8 +7,6 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
-  // Vite base requires leading AND trailing slashes for correct asset paths
-  base: process.env.VITE_CPANEL_BUILD === 'true' ? '/Banquet-Pax-Count/' : '/',
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
