@@ -49,7 +49,7 @@ export function downloadSeatingPdf(opts: {
 
       doc.setFontSize(8);
       doc.setFont("helvetica", "normal");
-      doc.text(String(t + 1), cx, cy + 1, { align: "center" });
+      doc.text(String(t + 1), cx, cy + 1, { align: "center" } as never);
 
       for (let i = 0; i < chairs; i++) {
         const a = (i / chairs) * Math.PI * 2 - Math.PI / 2;
