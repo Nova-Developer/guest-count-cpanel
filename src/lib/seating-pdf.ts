@@ -17,7 +17,7 @@ export function downloadSeatingPdf(opts: {
   const pageH = doc.internal.pageSize.getHeight();
 
   const marginX = 8;
-  const marginTop = 18; // Increased slightly to make space for the top header info
+  const marginTop = 28; // Room for centered header + double underline + batch labels
   const marginBottom = 8;
   const colW = (pageW - marginX * 2) / batches;
 
