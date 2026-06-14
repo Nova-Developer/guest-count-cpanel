@@ -26,11 +26,18 @@ jobs:
         env:
           VITE_CPANEL_BUILD: 'true'
 
-      - name: 📂 Sync files via FTP
+      - name: ✅ Ensure client index exists
+        run: |
+          if [ ! -f client/index.html ]; then
+            echo "client/index.html not found — build produced SSR output; cannot deploy static site."
+            exit 1
+          fi
+
+      - name: 📂 Sync files via FTP (static client)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./dist/
+          local-dir: ./client/
           server-dir: ./
