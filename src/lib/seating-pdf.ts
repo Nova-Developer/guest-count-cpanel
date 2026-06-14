@@ -57,7 +57,7 @@ export function downloadSeatingPdf(opts: {
         const chy = cy + Math.sin(a) * chairOffset - chairSize / 2;
         const filled = occupied.has(key(b, t, i));
         if (filled) {
-          doc.setFillColor(40);
+          doc.setFillColor(40, 40, 40);
           doc.roundedRect(chx, chy, chairSize, chairSize, chairSize / 3, chairSize / 3, "FD");
         } else {
           doc.roundedRect(chx, chy, chairSize, chairSize, chairSize / 3, chairSize / 3, "S");
