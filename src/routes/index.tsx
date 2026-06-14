@@ -155,17 +155,14 @@ function Index() {
 
       <section className="mx-auto max-w-7xl px-6 py-8">
         {(client || date) && (
-          <div className="flex flex-col items-end mb-6 text-right font-medium text-sm text-foreground/80 border-b pb-4">
-            {client && (
-              <p>
-                Client: <span className="font-semibold text-foreground">{client}</span>
-              </p>
-            )}
-            {date && (
-              <p>
-                Date: <span className="font-semibold text-foreground">{date}</span>
-              </p>
-            )}
+          <div className="mb-8 flex flex-col items-center text-center">
+            <div className="text-base font-serif tracking-wide text-foreground space-x-6">
+              {client && <span>{client}</span>}
+              {client && date && <span className="text-muted-foreground">·</span>}
+              {date && <span>{date}</span>}
+            </div>
+            <div className="mt-2 h-px w-40 bg-foreground" />
+            <div className="mt-1 h-px w-56 bg-foreground" />
           </div>
         )}
         <SeatingLayout
