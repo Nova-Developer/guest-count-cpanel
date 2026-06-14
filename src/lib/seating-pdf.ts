@@ -32,14 +32,21 @@ export function downloadSeatingPdf(opts: {
   const chairOffset = tableR + unit * 0.07;
   const chairSize = unit * 0.07;
 
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-  
-  if (client) {
-    doc.text(`Client: ${client}`, pageW - marginX, 8, { align: "right" });
-  }
-  if (date) {
-    doc.text(`Date: ${date}`, pageW - marginX, 12, { align: "right" });
+  // Centered header: "Client · Date" with elegant double underline
+  const headerParts: string[] = [];
+  if (client) headerParts.push(client);
+  if (date) headerParts.push(date);
+  if (headerParts.length) {
+    const headerText = headerParts.join("   ·   ");
+    doc.setFont("times", "normal");
+    doc.setFontSize(12);
+    const centerX = pageW / 2;
+    const headerY = 8;
+    doc.text(headerText, centerX, headerY, { align: "center" });
+    doc.setLineWidth(0.3);
+    doc.setDrawColor(40);
+    doc.line(centerX - 25, headerY + 2, centerX + 25, headerY + 2);
+    doc.line(centerX - 32, headerY + 4, centerX + 32, headerY + 4);
   }
 
   doc.setFont("helvetica", "bold");
