@@ -34,14 +34,19 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
           script: |
-            cd ~/public_html/Banquet-Pax-Count || mkdir -p ~/public_html/Banquet-Pax-Count && cd ~/public_html/Banquet-Pax-Count
-            # Pull latest code from GitHub
-            git clone --depth 1 https://github.com/${{ github.repository }}.git . 2>/dev/null || git pull origin main
+            mkdir -p ~/public_html/Banquet-Pax-Count
+            cd ~/public_html/Banquet-Pax-Count
+            
+            # Initialize or update git repository (using SSH for private repos)
+            if [ ! -d .git ]; then
+              git clone --depth 1 git@github.com:${{ github.repository }}.git .
+            else
+              git fetch origin main
+              git reset --hard origin/main
+            fi
+            
             # Install dependencies
             npm install --production
-            # Restart the app (adjust based on your process manager)
-            # If using PM2:
+            
+            # Restart the app using PM2
             pm2 restart "banquet-pax-count" || pm2 start "npm start" --name "banquet-pax-count"
-            # If using Node directly, you can use:
-            # pkill -f "node.*start" || true
-            # npm start &
