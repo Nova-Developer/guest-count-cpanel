@@ -124,7 +124,7 @@ function Index() {
             <Input
               id="client"
               type="text"
-              placeholder="e.g. John Doe"
+              placeholder="e.g. Football Federation"
               value={client}
               onChange={(e) => setClient(e.target.value)}
               className="w-44"
@@ -135,7 +135,7 @@ function Index() {
             <Input
               id="date"
               type="text"
-              placeholder="e.g. 2026-06-14"
+              placeholder="e.g. 26/Jun/2026"
               value={date}
               onChange={(e) => setDate(e.target.value)}
               className="w-40"
