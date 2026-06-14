@@ -27,13 +27,13 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [tables, setTables] = useState(5);
-  const [chairs, setChairs] = useState(8);
+  const [tables, setTables] = useState(10);
+  const [chairs, setChairs] = useState(10);
   const [batches, setBatches] = useState(2);
   const [client, setClient] = useState("");
   const [date, setDate] = useState("");
 
-  const [active, setActive] = useState({ tables: 5, chairs: 8, batches: 2 });
+  const [active, setActive] = useState({ tables: 10, chairs: 10, batches: 2 });
   const [occupied, setOccupied] = useState<Occupied>(new Set());
 
   const clamp = (n: number, min: number, max: number) =>
