@@ -8,14 +8,16 @@ export function downloadSeatingPdf(opts: {
   chairs: number;
   batches: number;
   occupied: Occupied;
+  client?: string;
+  date?: string;
 }) {
-  const { tables, chairs, batches, occupied } = opts;
+  const { tables, chairs, batches, occupied, client, date } = opts;
   const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
 
   const marginX = 8;
-  const marginTop = 14;
+  const marginTop = 18; // Increased slightly to make space for the top header info
   const marginBottom = 8;
   const colW = (pageW - marginX * 2) / batches;
 
@@ -29,6 +31,16 @@ export function downloadSeatingPdf(opts: {
   const tableR = unit * 0.28;
   const chairOffset = tableR + unit * 0.07;
   const chairSize = unit * 0.07;
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  
+  if (client) {
+    doc.text(`Client: ${client}`, pageW - marginX, 8, { align: "right" });
+  }
+  if (date) {
+    doc.text(`Date: ${date}`, pageW - marginX, 12, { align: "right" });
+  }
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
