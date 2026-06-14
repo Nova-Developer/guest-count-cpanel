@@ -30,6 +30,8 @@ function Index() {
   const [tables, setTables] = useState(5);
   const [chairs, setChairs] = useState(8);
   const [batches, setBatches] = useState(2);
+  const [client, setClient] = useState("");
+  const [date, setDate] = useState("");
 
   const [active, setActive] = useState({ tables: 5, chairs: 8, batches: 2 });
   const [occupied, setOccupied] = useState<Occupied>(new Set());
@@ -63,6 +65,8 @@ function Index() {
       chairs: active.chairs,
       batches: active.batches,
       occupied,
+      client,
+      date,
     });
 
   return (
@@ -115,6 +119,28 @@ function Index() {
               className="w-32"
             />
           </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="client">Client</Label>
+            <Input
+              id="client"
+              type="text"
+              placeholder="e.g. John Doe"
+              value={client}
+              onChange={(e) => setClient(e.target.value)}
+              className="w-44"
+            />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="date">Date</Label>
+            <Input
+              id="date"
+              type="text"
+              placeholder="e.g. 2026-06-14"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="w-40"
+            />
+          </div>
           <div className="flex gap-2 ml-auto">
             <Button onClick={generate}>Generate</Button>
             <Button variant="outline" onClick={reset}>
@@ -128,6 +154,20 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-8">
+        {(client || date) && (
+          <div className="flex flex-col items-end mb-6 text-right font-medium text-sm text-foreground/80 border-b pb-4">
+            {client && (
+              <p>
+                Client: <span className="font-semibold text-foreground">{client}</span>
+              </p>
+            )}
+            {date && (
+              <p>
+                Date: <span className="font-semibold text-foreground">{date}</span>
+              </p>
+            )}
+          </div>
+        )}
         <SeatingLayout
           tables={active.tables}
           chairs={active.chairs}
