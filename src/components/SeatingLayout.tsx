@@ -51,15 +51,6 @@ export function SeatingLayout({ tables, chairs, batches, occupied, onToggle }: P
                 return (
                   <g key={t}>
                     <circle cx={cx} cy={cy} r={tableR} fill="none" stroke="#222" strokeWidth={0.5} />
-                    <text
-                      x={cx}
-                      y={cy + 2}
-                      textAnchor="middle"
-                      fontSize={6}
-                      fill="#555"
-                    >
-                      {t + 1}
-                    </text>
                     {Array.from({ length: chairs }).map((_, i) => {
                       const a = (i / chairs) * Math.PI * 2 - Math.PI / 2;
                       const chx = cx + Math.cos(a) * chairOffset - chairSize / 2;
