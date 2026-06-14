@@ -46,7 +46,10 @@ export function SeatingLayout({ tables, chairs, batches, occupied, onToggle }: P
               {Array.from({ length: tables }).map((_, t) => {
                 const r = Math.floor(t / tablesPerRow);
                 const c = t % tablesPerRow;
-                const cx = cellW * (c + 0.5);
+                const isLastRow = r === rows - 1;
+                const itemsInRow = isLastRow ? tables - r * tablesPerRow : tablesPerRow;
+                const rowOffset = (tablesPerRow - itemsInRow) / 2;
+                const cx = cellW * (c + rowOffset + 0.5);
                 const cy = cellH * (r + 0.5);
                 return (
                   <g key={t}>
