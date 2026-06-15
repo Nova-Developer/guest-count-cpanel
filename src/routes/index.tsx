@@ -9,13 +9,13 @@ import { downloadSeatingPdf, type Occupied } from "@/lib/seating-pdf";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Banquet Seating Tracker" },
+      { title: "Banquet Seating Tracker." },
       {
         name: "description",
         content:
           "Lay out banquet tables and chairs by batch, mark guest arrivals, and export the seating chart as PDF.",
       },
-      { property: "og:title", content: "Banquet Seating Tracker" },
+      { property: "og:title", content: "Banquet Seating Tracker." },
       {
         property: "og:description",
         content:
