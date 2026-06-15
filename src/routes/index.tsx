@@ -9,13 +9,13 @@ import { downloadSeatingPdf, type Occupied } from "@/lib/seating-pdf";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Banquet Seating Tracker." },
+      { title: "Banquet Seating Tracker" },
       {
         name: "description",
         content:
           "Lay out banquet tables and chairs by batch, mark guest arrivals, and export the seating chart as PDF.",
       },
-      { property: "og:title", content: "Banquet Seating Tracker." },
+      { property: "og:title", content: "Banquet Seating Tracker" },
       {
         property: "og:description",
         content:
@@ -73,7 +73,7 @@ function Index() {
     <main className="min-h-screen bg-background text-foreground">
       <header className="border-b">
         <div className="mx-auto max-w-7xl px-6 py-5">
-          <h1 className="text-xl font-semibold">Banquet Seating Tracker.</h1>
+          <h1 className="text-xl font-semibold">Banquet Seating Tracker</h1>
           <p className="text-sm text-muted-foreground">
             Tap a chair to mark a guest as seated. Download a PDF for billing at the end of the
             program.
